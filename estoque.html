@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Estoque | iPhone F&aacute;cil</title>
+    <meta
+      name="description"
+      content="Estoque de iPhones com compra direta e op&ccedil;&atilde;o de carrinho."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body class="page-stock">
+    <div class="top-strip">
+      <div class="container top-strip__content">
+        <p>Modelos selecionados com condi&ccedil;&otilde;es especiais e envio r&aacute;pido.</p>
+        <p>Escolha um modelo, adicione ao carrinho ou siga direto para o pagamento.</p>
+      </div>
+    </div>
+
+    <header class="site-header">
+      <div class="container header-row">
+        <a href="index.html" class="brand-mark">
+          <span class="brand-mark__badge">IF</span>
+          <div>
+            <strong>iPhone F&aacute;cil</strong>
+            <span>Ofertas em iPhones seminovos e novos</span>
+          </div>
+        </a>
+
+        <nav class="main-nav" aria-label="Principal">
+          <a href="index.html">Home</a>
+          <a class="active" href="estoque.html">Estoque</a>
+          <a href="quem-somos.html">Quem Somos</a>
+          <a href="carrinho.html" class="cart-link">
+            Carrinho
+            <span class="cart-count" data-cart-count>0</span>
+          </a>
+          <a
+            href="https://wa.me/5511999990000?text=Oi%2C%20quero%20comprar%20um%20iPhone%20e%20preciso%20de%20ajuda"
+            class="contact-link"
+            aria-label="Contato pelo WhatsApp"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M20.52 3.48A11.8 11.8 0 0 0 12.1 0C5.5 0 .16 5.35.16 11.95c0 2.1.55 4.17 1.6 5.99L0 24l6.25-1.65a11.84 11.84 0 0 0 5.85 1.5h.01c6.59 0 11.94-5.35 11.94-11.95 0-3.19-1.24-6.19-3.53-8.42ZM12.1 21.82a9.8 9.8 0 0 1-4.99-1.36l-.35-.2-3.7.98.99-3.61-.23-.37a9.78 9.78 0 0 1-1.51-5.3C2.31 6.49 6.68 2.1 12.1 2.1c2.61 0 5.05 1.01 6.89 2.84a9.67 9.67 0 0 1 2.87 6.9c0 5.42-4.35 9.98-9.76 9.98Zm5.35-7.44c-.29-.15-1.7-.84-1.96-.94-.26-.09-.45-.15-.64.15-.18.29-.74.94-.9 1.13-.17.2-.33.22-.62.08-.29-.15-1.21-.44-2.31-1.41-.85-.75-1.43-1.68-1.6-1.97-.17-.29-.02-.44.13-.59.13-.13.29-.33.44-.49.15-.17.2-.29.29-.49.1-.2.05-.37-.02-.52-.07-.15-.64-1.55-.87-2.12-.23-.55-.47-.48-.64-.49-.17-.01-.37-.01-.57-.01s-.52.07-.79.37c-.27.29-1.04 1.01-1.04 2.47 0 1.46 1.07 2.87 1.22 3.07.15.2 2.09 3.2 5.08 4.48.71.31 1.27.49 1.71.63.72.23 1.37.2 1.89.12.58-.09 1.7-.7 1.94-1.38.24-.68.24-1.26.17-1.38-.07-.12-.26-.2-.55-.35Z"
+              />
+            </svg>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="page-banner">
+        <div class="container page-banner__content">
+          <span class="eyebrow">Estoque</span>
+          <h1>Escolha o iPhone ideal e finalize seu pedido sem complica&ccedil;&atilde;o.</h1>
+          <p>
+            Compare os modelos, veja as condi&ccedil;&otilde;es e decida se quer comprar agora ou
+            adicionar ao carrinho.
+          </p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container chips-row">
+          <span class="chip active">Mais vendidos</span>
+          <span class="chip">Entrega r&aacute;pida</span>
+          <span class="chip">At&eacute; 12x no cart&atilde;o</span>
+          <span class="chip">Modelos premium</span>
+        </div>
+      </section>
+
+      <section class="section section--compact">
+        <div class="container product-grid" data-stock-grid></div>
+      </section>
+
+      <section class="section cta-band">
+        <div class="container cta-band__content">
+          <div>
+            <span class="eyebrow">Precisa de ajuda para decidir?</span>
+            <h2>Fale pelo WhatsApp e receba uma indica&ccedil;&atilde;o do modelo ideal para o seu perfil.</h2>
+          </div>
+          <div class="cta-band__actions">
+            <a
+              class="button button--primary"
+              href="https://wa.me/5511999990000?text=Oi%2C%20quero%20comprar%20um%20iPhone%20e%20preciso%20de%20ajuda"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Chamar no WhatsApp
+            </a>
+            <a class="button button--ghost" href="carrinho.html">Abrir carrinho</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <strong>iPhone F&aacute;cil</strong>
+          <p>Modelos selecionados com foco em desempenho, c&acirc;mera, bateria e bom custo-benef&iacute;cio.</p>
+        </div>
+        <div>
+          <strong>Atendimento</strong>
+          <p>WhatsApp: (11) 99999-0000</p>
+          <p>Envio para todo o Brasil</p>
+        </div>
+        <div>
+          <strong>Desenvolvimento</strong>
+          <p>Desenvolvido por Jhony Coutinho.</p>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
