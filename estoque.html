@@ -74,10 +74,21 @@
 
       <section class="section">
         <div class="container chips-row">
-          <span class="chip active">Mais vendidos</span>
-          <span class="chip">Entrega r&aacute;pida</span>
-          <span class="chip">At&eacute; 12x no cart&atilde;o</span>
-          <span class="chip">Modelos premium</span>
+          <button class="chip active" type="button" data-stock-filter="todos" aria-pressed="true">
+            Todos
+          </button>
+          <button class="chip" type="button" data-stock-filter="mais-vendidos" aria-pressed="false">
+            Mais vendidos
+          </button>
+          <button class="chip" type="button" data-stock-filter="entrega-rapida" aria-pressed="false">
+            Entrega r&aacute;pida
+          </button>
+          <button class="chip" type="button" data-stock-filter="parcelamento-12x" aria-pressed="false">
+            At&eacute; 12x no cart&atilde;o
+          </button>
+          <button class="chip" type="button" data-stock-filter="modelos-premium" aria-pressed="false">
+            Modelos premium
+          </button>
         </div>
       </section>
 

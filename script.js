@@ -10,6 +10,7 @@ const PRODUCTS = [
     badge: "Mais procurado",
     condition: "Novo lacrado",
     description: "Modelo premium para quem busca c&acirc;mera forte, desempenho e acabamento sofisticado.",
+    tags: ["mais-vendidos", "entrega-rapida", "parcelamento-12x", "modelos-premium"],
     gradientStart: "#1e293b",
     gradientEnd: "#475569"
   },
@@ -24,6 +25,7 @@ const PRODUCTS = [
     badge: "Oferta premium",
     condition: "Novo lacrado",
     description: "&Oacute;tima op&ccedil;&atilde;o para quem quer desempenho de ponta em um tamanho mais compacto.",
+    tags: ["mais-vendidos", "entrega-rapida", "parcelamento-12x", "modelos-premium"],
     gradientStart: "#0f172a",
     gradientEnd: "#2563eb"
   },
@@ -38,6 +40,7 @@ const PRODUCTS = [
     badge: "Melhor custo",
     condition: "Novo lacrado",
     description: "Equil&iacute;brio entre design atual, c&acirc;meras fortes e excelente fluidez para o dia a dia.",
+    tags: ["mais-vendidos", "entrega-rapida", "parcelamento-12x", "modelos-premium"],
     gradientStart: "#f472b6",
     gradientEnd: "#fb7185"
   },
@@ -52,6 +55,7 @@ const PRODUCTS = [
     badge: "Bateria forte",
     condition: "Seminovo premium",
     description: "Tela ampla e bateria duradoura para quem gosta de consumir conte&uacute;do e trabalhar no celular.",
+    tags: ["entrega-rapida", "parcelamento-12x", "modelos-premium"],
     gradientStart: "#111827",
     gradientEnd: "#374151"
   },
@@ -66,6 +70,7 @@ const PRODUCTS = [
     badge: "Queridinho",
     condition: "Seminovo premium",
     description: "Modelo muito procurado por entregar desempenho forte com pre&ccedil;o mais acess&iacute;vel.",
+    tags: ["mais-vendidos", "parcelamento-12x"],
     gradientStart: "#cbd5e1",
     gradientEnd: "#94a3b8"
   },
@@ -80,12 +85,14 @@ const PRODUCTS = [
     badge: "Entrada Apple",
     condition: "Seminovo premium",
     description: "Op&ccedil;&atilde;o de entrada para quem quer ecossistema Apple em um aparelho menor e direto.",
+    tags: ["parcelamento-12x"],
     gradientStart: "#ef4444",
     gradientEnd: "#f97316"
   }
 ];
 
 const CART_KEY = "iphonefacil-cart";
+let activeStockFilter = "todos";
 
 function formatCurrency(value) {
   return new Intl.NumberFormat("pt-BR", {
@@ -243,12 +250,56 @@ function renderStockProducts() {
     return;
   }
 
-  container.innerHTML = PRODUCTS.map(buildProductCard).join("");
+  const filteredProducts =
+    activeStockFilter === "todos"
+      ? PRODUCTS
+      : PRODUCTS.filter((product) => product.tags.includes(activeStockFilter));
+
+  container.innerHTML = filteredProducts.map(buildProductCard).join("");
 }
 
 function bindAddToCartButtons() {
   document.querySelectorAll("[data-add-to-cart]").forEach((button) => {
+    if (button.dataset.listenerBound === "true") {
+      return;
+    }
+
+    button.dataset.listenerBound = "true";
     button.addEventListener("click", () => addToCart(button.dataset.addToCart));
+  });
+}
+
+function setupStockFilters() {
+  const filterButtons = document.querySelectorAll("[data-stock-filter]");
+
+  if (!filterButtons.length) {
+    return;
+  }
+
+  filterButtons.forEach((button) => {
+    if (button.dataset.listenerBound === "true") {
+      return;
+    }
+
+    button.dataset.listenerBound = "true";
+    button.addEventListener("click", () => {
+      const nextFilter = button.dataset.stockFilter;
+
+      if (nextFilter === activeStockFilter) {
+        return;
+      }
+
+      activeStockFilter = nextFilter;
+
+      filterButtons.forEach((filterButton) => {
+        const isActive = filterButton.dataset.stockFilter === activeStockFilter;
+        filterButton.classList.toggle("active", isActive);
+        filterButton.setAttribute("aria-pressed", String(isActive));
+      });
+
+      renderStockProducts();
+      bindAddToCartButtons();
+    });
   });
 }
 
@@ -666,6 +717,7 @@ document.addEventListener("DOMContentLoaded", () => {
   updateCartCount();
   renderFeaturedProducts();
   renderStockProducts();
+  setupStockFilters();
   bindAddToCartButtons();
   renderCartPage();
   renderCheckoutPage();
